@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aging-cohort-harmonizer/mapping.schema.json",
+  "title": "Aging Cohort Harmonizer variable mapping",
+  "type": "object",
+  "required": ["variables"],
+  "properties": {
+    "mapping_version": {"type": ["string", "number"]},
+    "variables": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/variable"}
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {"$ref": "#/$defs/variable"}
+          },
+          "legacy_person_covariates": {"$ref": "#/$defs/legacy_person_covariates"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "trim": {"type": ["object", "null"]},
+    "wave_years": {"$ref": "#/$defs/wave_years"},
+    "survey_year": {"$ref": "#/$defs/survey_year"},
+    "interview_date": {"$ref": "#/$defs/interview_date"},
+    "design": {"$ref": "#/$defs/design"},
+    "weight": {"$ref": "#/$defs/weight"},
+    "cluster_key": {"$ref": "#/$defs/cluster_key"},
+    "singleton_psu": {"$ref": "#/$defs/singleton_psu"},
+    "legacy_person_covariates": {"$ref": "#/$defs/legacy_person_covariates"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "variable": {
+      "type": "object",
+      "properties": {
+        "allow_negative": {"type": "boolean", "default": false},
+        "valid_range": {},
+        "cohorts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "allow_negative": {"type": "boolean", "default": false},
+              "source": {},
+              "source_by_wave": {
+                "type": "object",
+                "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+                "additionalProperties": {
+                  "oneOf": [
+                    {"type": "string", "minLength": 1},
+                    {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+                  ]
+                }
+              },
+              "combine_with": {"type": "string", "minLength": 1},
+              "combine_rule": {"enum": ["positive_if_any_one_else_primary"]},
+              "candidates": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1},
+                "minItems": 1
+              },
+              "legacy_missing": {"enum": ["coerce_all_to_na"]},
+              "legacy_binary_rule": {
+                "enum": ["compare_one_on_response", "zero_one_or_na"]
+              },
+              "missing": {},
+              "valid_range": {},
+              "warn_values": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+              "waves": {"type": "array"},
+              "structural_unavailable_waves": {"type": "array"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "column_template": {"type": "string", "minLength": 1},
+    "template_list": {"type": "array", "items": {"$ref": "#/$defs/column_template"}},
+    "valid_range": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "wave_rule": {
+      "enum": [
+        "none",
+        "analysis_wave",
+        "onset_wave",
+        "entry_wave",
+        "baseline_wave"
+      ]
+    },
+    "wave_years": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["years"],
+        "properties": {
+          "data_version": {"type": ["string", "null"]},
+          "years": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+            "additionalProperties": {"type": "integer", "minimum": 1900, "maximum": 2100}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "survey_year": {
+      "type": "object",
+      "properties": {
+        "valid_range": {"$ref": "#/$defs/valid_range"},
+        "cohorts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "candidates": {
+                "type": ["array", "null"],
+                "items": {"$ref": "#/$defs/column_template"}
+              },
+              "fallback": {"enum": ["per_value_wave_years", "none"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "interview_date": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["year", "month", "constructor"],
+        "properties": {
+          "year": {"$ref": "#/$defs/column_template"},
+          "month": {"$ref": "#/$defs/column_template"},
+          "day": {"type": "integer", "minimum": 1, "maximum": 28, "default": 15},
+          "constructor": {"enum": ["scalar_date", "to_datetime_coerce"]},
+          "baseline_constructor": {"enum": ["scalar_date", "to_datetime_coerce"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "stratum": {"type": ["string", "null"]},
+          "psu": {"type": ["string", "null"]},
+          "status": {
+            "enum": [
+              "available_design_fields",
+              "pending_codebook_review",
+              "design_fields_unavailable",
+              "candidate_cluster_only"
+            ]
+          },
+          "nesting": {"enum": ["strict", "required", null]},
+          "candidates": {"$ref": "#/$defs/template_list"},
+          "alternatives": {"$ref": "#/$defs/template_list"},
+          "default": {"$ref": "#/$defs/column_template"},
+          "scope": {"type": "string"},
+          "wave_rule": {"$ref": "#/$defs/wave_rule"},
+          "note": {"type": "string"},
+          "household_candidates": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/column_template"},
+            "minItems": 1
+          },
+          "missing_stratum": {
+            "type": "object",
+            "required": ["legacy_value", "behavior", "report"],
+            "properties": {
+              "legacy_value": {"type": "string"},
+              "behavior": {"enum": ["reproduce_and_warn"]},
+              "report": {"enum": ["proportion_only"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "weight": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "source": {"type": ["string", "null"]},
+          "wave_rule": {"$ref": "#/$defs/wave_rule"},
+          "wave_overrides": {
+            "type": "object",
+            "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+            "additionalProperties": {
+              "type": "object",
+              "required": ["source"],
+              "properties": {
+                "source": {"$ref": "#/$defs/column_template"},
+                "when_present": {"type": "boolean", "default": false}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cluster_key": {
+      "type": "object",
+      "properties": {
+        "checks": {"type": "object", "additionalProperties": {"type": "string"}}
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "key": {"type": ["string", "null"]},
+          "key_type": {"enum": ["stable_household", "wave_household"]},
+          "wave_rule": {"$ref": "#/$defs/wave_rule"},
+          "weighted_sensitivity": {"type": "string"},
+          "primary_model": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "singleton_psu": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "enum": [
+            "report_and_exclude_from_taylor_variance",
+            "report_and_center_on_grand_mean"
+          ]
+        },
+        "allow_override": {"type": "boolean"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "legacy_person_covariates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["transform"],
+        "anyOf": [{"required": ["mapping_variable"]}, {"required": ["source"]}],
+        "properties": {
+          "mapping_variable": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "waves": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+          "transform": {
+            "enum": ["numeric", "sex_1_2_to_0_1", "sex_2_is_female", "education_legacy_3level", "education_klosa_3level", "bounded_numeric", "binary_01", "klosa_partnered", "log2_nonnegative"]
+          },
+          "valid_range": {"$ref": "#/$defs/valid_range"}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

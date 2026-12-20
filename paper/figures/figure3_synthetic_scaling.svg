@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17202a} .title{font-size:30px;font-weight:700} .subtitle{font-size:16px;fill:#556575} .label{font-size:17px;font-weight:600} .small{font-size:14px;fill:#556575} .tiny{font-size:12px;fill:#556575}</style>
+<rect width="1600" height="980" fill="#ffffff"/>
+<text x="56" y="58" class="title">Synthetic sequence scaling</text>
+<text x="56" y="88" class="subtitle">Sequence-table construction time for hand-authored synthetic person-wave inputs</text>
+<line x1="220.0" y1="210" x2="220.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="220.0" y="828" class="small" text-anchor="middle">0</text>
+<line x1="466.0" y1="210" x2="466.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="466.0" y="828" class="small" text-anchor="middle">1,000</text>
+<line x1="712.0" y1="210" x2="712.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="712.0" y="828" class="small" text-anchor="middle">2,000</text>
+<line x1="958.0" y1="210" x2="958.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="958.0" y="828" class="small" text-anchor="middle">3,000</text>
+<line x1="1204.0" y1="210" x2="1204.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="1204.0" y="828" class="small" text-anchor="middle">4,000</text>
+<line x1="1450.0" y1="210" x2="1450.0" y2="780" stroke="#d8e1e8" stroke-width="1"/>
+<text x="1450.0" y="828" class="small" text-anchor="middle">5,000</text>
+<line x1="220" y1="780.0" x2="1450" y2="780.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="200" y="785.0" class="small" text-anchor="end">0</text>
+<line x1="220" y1="637.5" x2="1450" y2="637.5" stroke="#d8e1e8" stroke-width="1"/>
+<text x="200" y="642.5" class="small" text-anchor="end">6</text>
+<line x1="220" y1="495.0" x2="1450" y2="495.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="200" y="500.0" class="small" text-anchor="end">12</text>
+<line x1="220" y1="352.5" x2="1450" y2="352.5" stroke="#d8e1e8" stroke-width="1"/>
+<text x="200" y="357.5" class="small" text-anchor="end">18</text>
+<line x1="220" y1="210.0" x2="1450" y2="210.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="200" y="215.0" class="small" text-anchor="end">24</text>
+<line x1="220" y1="780" x2="1450" y2="780" stroke="#17202a" stroke-width="2"/>
+<line x1="220" y1="210" x2="220" y2="780" stroke="#17202a" stroke-width="2"/>
+<circle cx="244.6" cy="769.5" r="10" fill="#2f6f9f"/>
+<text x="260.6" y="757.5" class="small">0.442 s</text>
+<circle cx="466.0" cy="676.5" r="10" fill="#2f6f9f"/>
+<text x="482.0" y="664.5" class="small">4.357 s</text>
+<circle cx="1450.0" cy="269.2" r="10" fill="#2f6f9f"/>
+<text x="1466.0" y="257.2" class="small">21.508 s</text>
+<polyline points="244.6,769.5 466.0,676.5 1450.0,269.2" fill="none" stroke="#2f6f9f" stroke-width="5"/>
+<text x="835.0" y="872" class="label" text-anchor="middle">Synthetic persons</text>
+<text x="70" y="495.0" class="label" transform="rotate(-90 70 495.0)" text-anchor="middle">Seconds</text>
+<text x="220" y="870" class="tiny">Timings cover sequence-table construction only. They do not include input reading, harmonization or model fitting.</text>
+</svg>

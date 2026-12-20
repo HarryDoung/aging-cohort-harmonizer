@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aging-cohort-harmonizer"
+version = "0.1.0"
+description = "Configuration-driven harmonization and quality checks for longitudinal aging cohorts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = [
+  "pandas>=2.0",
+  "numpy>=1.24",
+  "pyreadstat>=1.2",
+  "PyYAML>=6.0",
+  "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4", "build>=1.2", "twine>=5.1"]
+validation = ["scipy>=1.10", "statsmodels>=0.14"]
+
+[project.scripts]
+aging-cohort-harmonizer = "aging_cohort_harmonizer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aging_cohort_harmonizer = ["mappings/*.yaml", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["dev_docs/tools", "validation/frozen_b_model"]

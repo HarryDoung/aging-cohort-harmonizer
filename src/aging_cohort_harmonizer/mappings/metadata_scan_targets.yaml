@@ -1,0 +1,278 @@
+# Store Stata extended-missing codes in dotted canonical form, for example .d.
+# An undotted letter is treated as a missing code only when Stata metadata confirms it.
+#
+# Missing-code review rules (stage 3a, metadata scan 2026-12-14; source files as
+# listed in B INPUT_DATA_MANIFEST.csv, SHA-256 verified):
+# - A code is declared only when it was observed for that variable AND the same
+#   variable carries a Stata value label for it. ELSA uses negative numeric codes;
+#   because the scanner only surfaces negative values matching common sentinel
+#   patterns, ELSA declares every applicable labelled negative code.
+# - Labelled codes that do not apply to the variable (spouse, child, gender or
+#   unrelated-module labels) are deliberately NOT declared, so they fail loudly.
+# - Variables without per-variable value labels, or with an ambiguous labelled
+#   code, stay pending_codebook_review and are excluded from the standard profile.
+# - Weights and identifiers carry no valid_range, so no sentinel rule applies.
+# Reason vocabulary: dont_know, refused, missing, skipped, not_asked_age,
+# not_in_panel_this_wave, not_applicable_no_condition, proxy_not_asked,
+# self_completion_missing.
+mapping_version: 0.2.0-scan
+missing_review_basis: >-
+  Stata value labels and metadata scan (2026-12-14).
+  The initial rescan flagged out-of-range codes in CHARLS binary fields,
+  with inconsistent flags across repeated reads of the same source file.
+  Two rescans using dictionary output and an independent Stata read
+  through pandas did not reproduce the CHARLS binary range flags.
+  These mappings remain pending until checked against the matching codebook.
+missing_code_sets:
+  d: &d {".d": dont_know}
+  m: &m {".m": missing}
+  mr: &mr {".m": missing, ".r": refused}
+  dmr: &dmr {".d": dont_know, ".m": missing, ".r": refused}
+  dmrs: &dmrs {".d": dont_know, ".m": missing, ".r": refused, ".s": skipped}
+  elsa_core: &elsa_core {"-18": refused, "-13": missing, "-4": dont_know, "-1": not_asked_age}
+  elsa_rxdiab: &elsa_rxdiab {"-24": not_applicable_no_condition, "-19": self_completion_missing, "-18": refused, "-16": proxy_not_asked, "-13": missing, "-4": dont_know, "-1": not_asked_age}
+variables:
+  diabetes_self_report:
+    label: Self-reported doctor-diagnosed diabetes
+    type: binary
+    gateway: RwDIABE
+    comparability: pending_codebook_review
+    valid_range: [0,1]
+    cohorts:
+      HRS: {source: "core.r{wave}diabe", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: {codes: {}}}
+      ELSA: {source: "core.r{wave}diabe", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: *elsa_core}}
+      SHARE: {source: "core.r{wave}diabe", waves: [1,2,4,5,6,7,8,9], missing: {codes: *dmr}}
+      CHARLS: {source: "core.r{wave}diabe", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}diabe", waves: [1,2,3,4,5,6], missing: {codes: *dmrs}}
+      KLoSA: {source: "harmonized.r{wave}diabe", waves: [1,2,3,4,5,6,7,8], missing: {codes: *d}}
+  diabetes_medication:
+    label: Diabetes medication treatment
+    type: binary
+    gateway: RwRXDIAB
+    comparability: pending_codebook_review
+    valid_range: [0,1]
+    cohorts:
+      HRS: {source: null, status: pending_codebook_review}
+      ELSA: {source: "core.r{wave}rxdiab", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: *elsa_rxdiab}}
+      SHARE: {source: "core.r{wave}rxdiab", waves: [1,2,4,5,6,7,8,9], missing: {codes: *dmr}}
+      CHARLS: {source: "core.r{wave}rxdiab", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}rxdiab", waves: [1,2,3,4,5,6], missing: {codes: *dmrs}}
+      KLoSA: {source: "harmonized.r{wave}rxdiab", waves: [1,2,3,4,5,6,7,8], missing: {codes: *d}}
+  heart_disease:
+    label: Self-reported heart disease
+    type: binary
+    gateway: RwHEARTE
+    comparability: pending_codebook_review
+    valid_range: [0,1]
+    cohorts:
+      HRS: {source: "core.r{wave}hearte", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: {codes: {}}}
+      ELSA: {source: "core.r{wave}hearte", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: *elsa_core}}
+      SHARE: {source: "core.r{wave}hearte", waves: [1,2,4,5,6,7,8,9], missing: {codes: *dmr}}
+      # Confirm missing-code semantics against the matching codebook.
+      CHARLS: {source: "core.r{wave}hearte", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}hearte", waves: [4,5,6], missing: {codes: *dmr}}
+      KLoSA: {source: "harmonized.r{wave}hearte", waves: [1,2,3,4,5,6,7,8], missing: {codes: {}}}
+  mhas_heart_attack_alternate:
+    label: MHAS heart-attack field used as an early-wave heart-disease proxy in B
+    type: binary
+    gateway: null
+    comparability: partial
+    comparability_reason: Heart attack is narrower than the general heart-disease definition.
+    valid_range: [0,1]
+    cohorts:
+      MHAS: {source: "core.r{wave}hrtatte", waves: [1,2,3], missing: {codes: *dmrs}}
+  stroke:
+    label: Self-reported stroke
+    type: binary
+    gateway: RwSTROKE
+    comparability: pending_codebook_review
+    valid_range: [0,1]
+    cohorts:
+      HRS: {source: "core.r{wave}stroke", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: {codes: {}}}
+      ELSA: {source: "core.r{wave}stroke", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: *elsa_core}}
+      SHARE: {source: "core.r{wave}stroke", waves: [1,2,4,5,6,7,8,9], missing: {codes: *dmr}}
+      CHARLS: {source: "core.r{wave}stroke", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}stroke", waves: [1,2,3,4,5,6], missing: {codes: *dmrs}}
+      KLoSA: {source: "harmonized.r{wave}stroke", waves: [1,2,3,4,5,6,7,8], missing: {codes: *mr}}
+  hypertension:
+    label: Self-reported hypertension
+    type: binary
+    gateway: RwHIBPE
+    comparability: pending_codebook_review
+    valid_range: [0,1]
+    cohorts:
+      HRS: {source: "core.r{wave}hibpe", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: {codes: {}}}
+      ELSA: {source: "core.r{wave}hibpe", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: *elsa_core}}
+      SHARE: {source: "core.r{wave}hibpe", waves: [1,2,4,5,6,7,8,9], missing: {codes: *dmr}}
+      CHARLS: {source: "core.r{wave}hibpe", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}hibpe", waves: [1,2,3,4,5,6], missing: {codes: *dmrs}}
+      KLoSA: {source: "harmonized.r{wave}hibpe", waves: [1,2,3,4,5,6,7,8], missing: {codes: {}}}
+  # adl_count, iadl_count, age, body_mass_index and person_weight carry no
+  # per-variable value labels in the scanned files; codes stay pending.
+  adl_count:
+    label: Number of ADL limitations
+    type: ordinal
+    gateway: RwADLA
+    comparability: partial
+    comparability_reason: Item sets and response concepts vary across cohorts.
+    cohorts:
+      HRS: {source: "core.r{wave}adl5a", waves: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], structural_unavailable_waves: [1], valid_range: pending_codebook_review, missing: pending_codebook_review}
+      ELSA: {source: "core.r{wave}adla", waves: [1,2,3,4,5,6,7,8,9,10], valid_range: pending_codebook_review, missing: pending_codebook_review}
+      SHARE: {source: "core.r{wave}adla", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], valid_range: pending_codebook_review, missing: pending_codebook_review}
+      CHARLS: {source: "core.r{wave}adlfive", waves: [1,2,3,4], valid_range: pending_codebook_review, missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}adla", waves: [1,2,3,4,5,6], valid_range: pending_codebook_review, missing: pending_codebook_review}
+      KLoSA: {source: "harmonized.r{wave}adlfiveb", waves: [1,2,3,4,5,6,7,8], valid_range: pending_codebook_review, missing: pending_codebook_review}
+  iadl_count:
+    label: Number of IADL limitations
+    type: ordinal
+    gateway: RwIADLA
+    comparability: partial
+    comparability_reason: Item sets differ; the mapped count and item range require codebook review.
+    cohorts:
+      HRS: {source: "core.r{wave}iadl5a", waves: [2], missing: pending_codebook_review, valid_range: pending_codebook_review}
+      ELSA: {source: "core.r{wave}iadla", waves: [1,2,3,4,5,6,7,8,9,10], missing: pending_codebook_review, valid_range: pending_codebook_review}
+      SHARE: {source: "core.r{wave}iadla", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], missing: pending_codebook_review, valid_range: pending_codebook_review}
+      CHARLS: {source: "core.r{wave}iadla", waves: [2,3,4], structural_unavailable_waves: [1], missing: pending_codebook_review, valid_range: pending_codebook_review}
+      MHAS: {source: "core.r{wave}iadlfour", waves: [1,2,3,4,5,6], missing: pending_codebook_review, valid_range: pending_codebook_review}
+      KLoSA: {source: "harmonized.r{wave}iadlb", waves: [1,2,3,4,5,6,7,8], missing: pending_codebook_review, valid_range: pending_codebook_review}
+  age:
+    label: Age at interview
+    type: continuous
+    gateway: RwAGEY
+    comparability: partial
+    comparability_reason: HRS uses agey_b in the current analysis; age reference timing needs codebook review.
+    # No valid_range: high ages are legitimate values, not sentinels.
+    cohorts:
+      HRS: {source: "core.r{wave}agey_b", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: pending_codebook_review}
+      ELSA: {source: "core.r{wave}agey", waves: [1,2,3,4,5,6,7,8,9,10], missing: pending_codebook_review}
+      SHARE: {source: "core.r{wave}agey", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], missing: pending_codebook_review}
+      CHARLS: {source: "core.r{wave}agey", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}agey", waves: [1,2,3,4,5,6], missing: pending_codebook_review}
+      KLoSA: {source: "harmonized.r{wave}agey", waves: [1,2,3,4,5,6,7,8], missing: pending_codebook_review}
+  body_mass_index:
+    label: Body mass index
+    type: continuous
+    gateway: RwBMI
+    comparability: partial
+    comparability_reason: Source measure and wave coverage differ.
+    cohorts:
+      HRS: {source: "core.r{wave}bmi", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: pending_codebook_review, valid_range: [12,70]}
+      ELSA: {source: "core.r{wave}mbmi", waves: [2,4,6,8], missing: pending_codebook_review, valid_range: [12,70]}
+      SHARE: {source: "core.r{wave}bmi", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], missing: pending_codebook_review, valid_range: [12,70]}
+      CHARLS: {source: "core.r{wave}mbmi", waves: [1,2,3], structural_unavailable_waves: [4], missing: pending_codebook_review, valid_range: [12,70]}
+      MHAS: {source: "core.r{wave}bmi", waves: [1,2,3,4,5,6], missing: pending_codebook_review, valid_range: [12,70]}
+      KLoSA: {source: "harmonized.r{wave}bmi", waves: [1,2,3,4,5,6,7,8], missing: pending_codebook_review, valid_range: [12,70]}
+  wave_interview_status:
+    label: Interview status by wave
+    type: categorical
+    gateway: RwIWSTAT
+    comparability: pending_codebook_review
+    # Integer-typed in every file; no missing codes observed.
+    cohorts:
+      HRS: {source: "core.r{wave}iwstat", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: {codes: {}}}
+      ELSA: {source: "core.r{wave}iwstat", waves: [1,2,3,4,5,6,7,8,9,10], missing: {codes: {}}}
+      SHARE: {source: "core.r{wave}iwstat", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], missing: {codes: {}}}
+      CHARLS: {source: "core.r{wave}iwstat", waves: [1,2,3,4], missing: {codes: {}}}
+      MHAS: {source: "core.r{wave}iwstat", waves: [1,2,3,4,5,6], missing: {codes: {}}}
+      KLoSA: {source: "harmonized.r{wave}iwstat", waves: [1,2,3,4,5,6,7,8], missing: {codes: {}}}
+  person_weight:
+    label: Survey person weight
+    type: continuous
+    gateway: RwWTRESP
+    comparability: partial
+    comparability_reason: Weight target population and variable differ by cohort and analysis profile.
+    # No valid_range and no sentinel rule: weights are valid only when > 0 (enforced in survey_design).
+    cohorts:
+      HRS: {source: "core.r{wave}wtcrnh", waves: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], missing: pending_codebook_review}
+      ELSA: {source: "core.r{wave}wtresp", waves: [1,2,3,4,5,6,7,8,9,10], missing: pending_codebook_review}
+      SHARE: {source: "core.r{wave}wtresp", waves: [1,2,4,5,6,7,8,9], structural_unavailable_waves: [3], missing: pending_codebook_review}
+      CHARLS: {source: "core.r{wave}wtrespb", waves: [1,2,3,4], missing: pending_codebook_review}
+      MHAS: {source: "core.r{wave}wtresp", waves: [1,2,3,4,5,6], missing: pending_codebook_review}
+      KLoSA: {source: "harmonized.r{wave}wtresp", waves: [1,2,3,4,5,6,7,8], missing: pending_codebook_review}
+  sex:
+    label: Respondent sex
+    type: categorical
+    gateway: RAGENDER
+    comparability: pending_codebook_review
+    cohorts:
+      HRS: {source: "core.ragender", missing: {codes: {}}}
+      ELSA: {source: "core.ragender", missing: {codes: {}}}
+      SHARE: {source: "core.ragender", missing: {codes: {}}}
+      CHARLS: {source: "core.ragender", missing: {codes: *m}}
+      MHAS: {source: "core.ragender", missing: {codes: {}}}
+      KLoSA: {source: "harmonized.ragender", missing: {codes: {}}}
+  education:
+    label: Educational attainment
+    type: categorical
+    gateway: RAEDUC
+    comparability: partial
+    comparability_reason: HRS and other cohorts use different education variables and classification systems.
+    cohorts:
+      HRS: {source: "core.raeduc", missing: {codes: *m}}
+      # Labelled -15 (.o other) may be a substantive category; requires codebook review.
+      ELSA: {source: "core.raeducl", missing: pending_codebook_review}
+      SHARE: {source: "core.raeducl", missing: {codes: {}}}
+      # Observed .q (disputes education record) needs a substantive-vs-missing decision.
+      CHARLS: {source: "core.raeducl", missing: pending_codebook_review}
+      MHAS: {source: "core.raeducl", missing: {codes: *dmr}}
+      KLoSA: {source: "harmonized.raeducl", missing: {codes: *d}}
+  stratum:
+    label: Survey stratum source field
+    type: identifier
+    gateway: RAESTRAT
+    comparability: partial
+    comparability_reason: Availability and design role differ across cohorts.
+    cohorts:
+      HRS: {source: "core.raestrat"}
+      ELSA:
+        source: null
+        status: not_in_source
+        status_reason: raestrat is absent from the ELSA harmonized file; B_v1 treats ELSA as a single constant stratum. No substitute column is used.
+      SHARE: {source: "core.country"}
+      CHARLS: {source: null, status: not_in_current_mapping}
+      MHAS: {source: null, status: not_in_current_mapping}
+      KLoSA: {source: "harmonized.raestrat"}
+  psu_source:
+    label: Candidate PSU or household clustering source
+    type: identifier
+    gateway: null
+    comparability: partial
+    comparability_reason: Available source keys are not equivalent to design PSU in every cohort.
+    cohorts:
+      HRS: {source: "core.raehsamp"}
+      ELSA: {source: "core.hh{wave}hhidc", waves: [1,2,3,4,5,6,7,8,9,10]}
+      SHARE: {source: "core.hhid{wave}", waves: [1,2,4,5,6,7,8,9]}
+      CHARLS: {source: "core.communityid"}
+      MHAS: {source: "core.unhhid"}
+      KLoSA: {source: "harmonized.hhid"}
+  klosa_raw_cluster:
+    label: KLoSA original W1 enumeration district
+    type: identifier
+    gateway: null
+    comparability: cohort_specific
+    cohorts:
+      KLoSA: {source: "raw_w1.ed"}
+  klosa_join_key:
+    label: KLoSA person merge-key source column
+    type: identifier
+    gateway: null
+    comparability: cohort_specific
+    cohorts:
+      KLoSA:
+        source: ["harmonized.pid", "raw_w1.pid"]
+  klosa_weight_crosscheck:
+    label: Original KLoSA W1 weight used only for equality check against harmonized weight
+    type: continuous
+    gateway: null
+    comparability: cohort_specific
+    cohorts:
+      KLoSA: {source: "raw_w1.w01wgt_c"}
+  klosa_eol_date_candidates:
+    label: KLoSA EOL year and month candidates; meaning requires codebook confirmation
+    type: date_components
+    gateway: null
+    comparability: cohort_specific
+    cohorts:
+      KLoSA:
+        source: ["eol.raxyear", "eol.raxmonth"]
+        missing: pending_codebook_review

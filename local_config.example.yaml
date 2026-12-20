@@ -1,0 +1,70 @@
+schema_version: 1
+mapping_file: src/aging_cohort_harmonizer/mappings/harmonization.yaml
+output:
+  directory: ./out
+  formats: [parquet, csv]
+cohorts:
+  HRS:
+    files:
+      core:
+        path: "${CMM_SOURCE_ROOT}/randhrs1992_2022v1.dta"
+        format: stata
+        version: "RAND HRS 1992-2022 V1"
+    waves: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  ELSA:
+    files:
+      core:
+        path: "${CMM_SOURCE_ROOT}/gh_elsa_h.dta"
+        format: stata
+        version: "Gateway Harmonized ELSA H"
+    waves: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  SHARE:
+    files:
+      core:
+        path: "${CMM_SOURCE_ROOT}/GH_SHARE_g.dta"
+        format: stata
+        version: "Gateway Harmonized SHARE G"
+    waves: [1, 2, 4, 5, 6, 7, 8, 9]
+  CHARLS:
+    files:
+      core:
+        path: "${CMM_SOURCE_ROOT}/H_CHARLS_D_Data.dta"
+        format: stata
+        version: "Harmonized CHARLS D"
+    waves: [1, 2, 3, 4]
+  MHAS:
+    files:
+      core:
+        path: "${CMM_SOURCE_ROOT}/H_MHAS_d.dta"
+        format: stata
+        version: "Harmonized MHAS D"
+    waves: [1, 2, 3, 4, 5, 6]
+  KLoSA:
+    files:
+      harmonized:
+        path: "${CMM_SOURCE_ROOT}/H_KLoSA_e2.dta.zip"
+        format: stata_zip
+        version: "Harmonized KLoSA E.2"
+      raw_w1:
+        path: "${CMM_SOURCE_ROOT}/KLoSA 1-9th wave (STATA)/w01_e.dta"
+        format: stata
+        version: pending_codebook_review
+      eol:
+        path: "${CMM_SOURCE_ROOT}/H_KLoSA_eol_b2.dta"
+        format: stata
+        version: pending_codebook_review
+    join:
+      key: {name: pid, dtype: string, preserve_leading_zeros: true}
+      master: harmonized
+      how: left
+      cardinality: {raw_w1: one_to_one, eol: one_to_one}
+      columns: [raw_w1.ed, raw_w1.w01wgt_c, eol.raxyear, eol.raxmonth]
+      unmatched:
+        raw_w1: report_count_and_rate
+        eol: report_count_and_rate_expected_for_non_decedents
+      column_prefixes: {raw_w1: "raw_w1.", eol: "eol."}
+      post_join_check: "error if any column ends with _x or _y"
+    checks:
+      - "for r1iwstat == 1, allclose(r1wtresp, raw_w1.w01wgt_c, rtol=1e-6)"
+    waves: [1, 2, 3, 4, 5, 6, 7, 8]
+profiles: [standard]

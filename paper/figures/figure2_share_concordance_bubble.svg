@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17202a} .title{font-size:30px;font-weight:700} .subtitle{font-size:16px;fill:#556575} .label{font-size:17px;font-weight:600} .small{font-size:14px;fill:#556575} .tiny{font-size:12px;fill:#556575}</style>
+<rect width="1800" height="1120" fill="#ffffff"/>
+<text x="56" y="58" class="title">SHARE external-reference concordance</text>
+<text x="56" y="88" class="subtitle">Agreement among jointly observed linked records; bubble area encodes one-sided missingness when reported</text>
+<line x1="300.0" y1="190" x2="300.0" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="300.0" y="955" class="small" text-anchor="middle">99.5%</text>
+<line x1="536.4" y1="190" x2="536.4" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="536.4" y="955" class="small" text-anchor="middle">99.6%</text>
+<line x1="772.7" y1="190" x2="772.7" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="772.7" y="955" class="small" text-anchor="middle">99.7%</text>
+<line x1="1009.1" y1="190" x2="1009.1" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="1009.1" y="955" class="small" text-anchor="middle">99.8%</text>
+<line x1="1245.5" y1="190" x2="1245.5" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="1245.5" y="955" class="small" text-anchor="middle">99.9%</text>
+<line x1="1481.8" y1="190" x2="1481.8" y2="920" stroke="#d8e1e8" stroke-width="1"/>
+<text x="1481.8" y="955" class="small" text-anchor="middle">100.0%</text>
+<line x1="300" y1="920" x2="1600" y2="920" stroke="#17202a" stroke-width="2"/>
+<text x="950.0" y="992" class="label" text-anchor="middle">Agreement among jointly observed records</text>
+<text x="278" y="216.0" class="small" text-anchor="end">easySHARE · sex</text>
+<line x1="300" y1="210.0" x2="1600" y2="210.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="210.0" r="10.0" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="215.0" class="tiny">100.00%</text>
+<text x="278" y="285.0" class="small" text-anchor="end">easySHARE · country</text>
+<line x1="300" y1="279.0" x2="1600" y2="279.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="279.0" r="10.0" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="284.0" class="tiny">100.00%</text>
+<text x="278" y="354.0" class="small" text-anchor="end">easySHARE · interview year</text>
+<line x1="300" y1="348.0" x2="1600" y2="348.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="348.0" r="10.0" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="353.0" class="tiny">100.00%</text>
+<text x="278" y="423.0" class="small" text-anchor="end">easySHARE · age (integerized)</text>
+<line x1="300" y1="417.0" x2="1600" y2="417.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="701.8" cy="417.0" r="10.0" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="721.8" y="422.0" class="tiny">99.67%</text>
+<text x="278" y="492.0" class="small" text-anchor="end">easySHARE · smoking</text>
+<line x1="300" y1="486.0" x2="1600" y2="486.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="486.0" r="32.7" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1524.5" y="491.0" class="tiny">100.00%</text>
+<text x="278" y="561.0" class="small" text-anchor="end">easySHARE · BMI</text>
+<line x1="300" y1="555.0" x2="1600" y2="555.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="555.0" r="11.5" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1503.3" y="560.0" class="tiny">100.00%</text>
+<text x="278" y="630.0" class="small" text-anchor="end">easySHARE · ADL count</text>
+<line x1="300" y1="624.0" x2="1600" y2="624.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="624.0" r="10.0" fill="#2f6f9f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="629.0" class="tiny">100.00%</text>
+<text x="278" y="699.0" class="small" text-anchor="end">raw W1 · diabetes</text>
+<line x1="300" y1="693.0" x2="1600" y2="693.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="693.0" r="10.0" fill="#2a9d8f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="698.0" class="tiny">100.00%</text>
+<text x="278" y="768.0" class="small" text-anchor="end">raw W1 · hypertension</text>
+<line x1="300" y1="762.0" x2="1600" y2="762.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1481.8" cy="762.0" r="10.0" fill="#2a9d8f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1501.8" y="767.0" class="tiny">100.00%</text>
+<text x="278" y="837.0" class="small" text-anchor="end">raw W1 · stroke</text>
+<line x1="300" y1="831.0" x2="1600" y2="831.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="1221.8" cy="831.0" r="10.0" fill="#2a9d8f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="1241.8" y="836.0" class="tiny">99.89%</text>
+<text x="278" y="906.0" class="small" text-anchor="end">raw W1 · heart disease</text>
+<line x1="300" y1="900.0" x2="1600" y2="900.0" stroke="#d8e1e8" stroke-width="1"/>
+<circle cx="890.9" cy="900.0" r="10.0" fill="#2a9d8f" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+<text x="910.9" y="905.0" class="tiny">99.75%</text>
+<circle cx="420" cy="1010" r="13" fill="#2f6f9f" fill-opacity="0.82"/><text x="445" y="1016" class="small">easySHARE 9.0.0</text>
+<circle cx="700" cy="1010" r="13" fill="#2a9d8f" fill-opacity="0.82"/><text x="725" y="1016" class="small">SHARE W1 physical-health module</text>
+<circle cx="1120" cy="1010" r="10" fill="#556575" fill-opacity="0.5"/><text x="1145" y="1016" class="small">small or unreported one-sided missingness</text>
+<circle cx="1450" cy="1010" r="24" fill="#556575" fill-opacity="0.5"/><text x="1490" y="1016" class="small">larger one-sided missingness</text>
+</svg>

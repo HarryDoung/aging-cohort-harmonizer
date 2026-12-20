@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "aging-cohort-harmonizer: Harmonization of six aging cohorts"
+authors:
+  - given-names: "Hai"
+    family-names: "Dong"
+    affiliation: "School of Design and Creative Industries, Fujian Jiangxia University, Fuzhou, Fujian, China"
+  - given-names: "Wusong"
+    family-names: "Huang"
+    affiliation: "Department of Geriatrics, The Third People's Hospital Affiliated to Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian, China"
+  - given-names: "Shuhong"
+    family-names: "Yao"
+    affiliation: "Department of Geriatrics, The Third People's Hospital Affiliated to Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian, China"
+    email: "yshresearch@outlook.com"
+  - given-names: "Qiwei"
+    family-names: "Chen"
+    affiliation: "Department of Endocrinology, The Third People's Hospital Affiliated to Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian, China"
+  - given-names: "Linxi"
+    family-names: "Jin"
+    affiliation: "The First Clinical Medical College, Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350122, China"
+notes:
+  - "Hai Dong and Wusong Huang contributed equally and share first authorship. Shuhong Yao is the corresponding author."
+version: 0.1.0
+date-released: 2026-12-15
+license: GPL-3.0-or-later
+repository-code: "https://github.com/HarryDoung/aging-cohort-harmonizer"
+keywords:
+  - aging
+  - harmonization
+  - cohort
+  - longitudinal

@@ -1,0 +1,278 @@
+{
+  "synthetic_only": true,
+  "generation_method": "hand-authored deterministic values; no source data read",
+  "traps": {
+    "T01": {
+      "description": "Fictional person IDs overlap across cohorts. SHARE household 000101 occurs in two countries.",
+      "fixture_files": [
+        "hrs_core.dta",
+        "elsa_core.dta",
+        "share_core.dta",
+        "charls_core.dta",
+        "mhas_core.dta",
+        "klosa_harmonized.dta"
+      ],
+      "cohort": "HRS"
+    },
+    "T02": {
+      "description": "At least one synthetic stratum contains only one PSU.",
+      "fixture_files": [
+        "hrs_core.dta"
+      ],
+      "cohort": "HRS"
+    },
+    "T03": {
+      "description": "Mapped diabetes includes system missing, user-missing d, and an undeclared positive sentinel.",
+      "fixture_files": [
+        "hrs_core.dta"
+      ],
+      "cohort": "HRS"
+    },
+    "T04": {
+      "description": "KLoSA master and raw W1 files both contain country, requiring explicit prefixes.",
+      "fixture_files": [
+        "klosa_harmonized.dta",
+        "klosa_raw_w1.dta"
+      ],
+      "cohort": "KLoSA"
+    },
+    "T05": {
+      "description": "KLoSA pid values are strings with leading zeros in harmonized and raw W1 files.",
+      "fixture_files": [
+        "klosa_harmonized.dta",
+        "klosa_raw_w1.dta"
+      ],
+      "cohort": "KLoSA"
+    },
+    "T06": {
+      "description": "KLoSA raestrat has a missing value in one record.",
+      "fixture_files": [
+        "klosa_harmonized.dta"
+      ],
+      "cohort": "KLoSA"
+    },
+    "T07": {
+      "description": "KLoSA enumeration district 11 appears under two strata across different pid values.",
+      "fixture_files": [
+        "klosa_harmonized.dta",
+        "klosa_raw_w1.dta"
+      ],
+      "cohort": "KLoSA"
+    },
+    "T08": {
+      "description": "SHARE has a W7 file with r7wtrespc and a paired version without that column.",
+      "fixture_files": [
+        "share_core.dta",
+        "share_core_no_r7wtrespc.dta"
+      ],
+      "cohort": "SHARE"
+    },
+    "T09": {
+      "description": "ELSA mapping uses hh{wave}hhidc only; the fixture omits the unused hh{wave}hhid family.",
+      "fixture_files": [
+        "elsa_core.dta"
+      ],
+      "cohort": "ELSA"
+    },
+    "T10": {
+      "description": "A survey weight contains missing, zero, and negative values, and a PSU candidate is missing.",
+      "fixture_files": [
+        "elsa_core.dta"
+      ],
+      "cohort": "ELSA"
+    },
+    "T11": {
+      "description": "The manifest records an undeclared absent wave and a separately declared structural absence.",
+      "fixture_files": [],
+      "cohort": "SHARE",
+      "wave_case": {
+        "cohort": "SHARE",
+        "configured_waves": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "source_waves": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "structural_unavailable_waves": [
+          3
+        ],
+        "undeclared_absent_waves": [
+          10
+        ]
+      }
+    },
+    "T12": {
+      "description": "KLoSA r1wtresp differs from raw_w1.w01wgt_c for one pid.",
+      "fixture_files": [
+        "klosa_harmonized.dta",
+        "klosa_raw_w1.dta"
+      ],
+      "cohort": "KLoSA"
+    },
+    "T13": {
+      "description": "Codebook-dependent missing rules in the scan-target mapping remain pending; reviewed rules use explicit codes with a recorded review basis.",
+      "fixture_files": [],
+      "cohort": "all"
+    }
+  },
+  "cohorts": {
+    "HRS": {
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "files": {
+        "core": {
+          "csv": "hrs_core.csv",
+          "stata": "hrs_core.dta",
+          "column_count": 149,
+          "synthetic_rows": 5
+        }
+      }
+    },
+    "ELSA": {
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "files": {
+        "core": {
+          "csv": "elsa_core.csv",
+          "stata": "elsa_core.dta",
+          "column_count": 117,
+          "synthetic_rows": 5
+        }
+      }
+    },
+    "SHARE": {
+      "waves": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "files": {
+        "core": {
+          "csv": "share_core.csv",
+          "stata": "share_core.dta",
+          "column_count": 101,
+          "synthetic_rows": 5
+        },
+        "core_without_w7wtrespc": {
+          "csv": "share_core_no_r7wtrespc.csv",
+          "stata": "share_core_no_r7wtrespc.dta",
+          "column_count": 100,
+          "synthetic_rows": 5
+        }
+      }
+    },
+    "CHARLS": {
+      "waves": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "files": {
+        "core": {
+          "csv": "charls_core.csv",
+          "stata": "charls_core.dta",
+          "column_count": 46,
+          "synthetic_rows": 5
+        }
+      }
+    },
+    "MHAS": {
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "files": {
+        "core": {
+          "csv": "mhas_core.csv",
+          "stata": "mhas_core.dta",
+          "column_count": 70,
+          "synthetic_rows": 5
+        }
+      }
+    },
+    "KLoSA": {
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "files": {
+        "harmonized": {
+          "csv": "klosa_harmonized.csv",
+          "stata": "klosa_harmonized.dta",
+          "column_count": 94,
+          "synthetic_rows": 5
+        },
+        "raw_w1": {
+          "csv": "klosa_raw_w1.csv",
+          "stata": "klosa_raw_w1.dta",
+          "column_count": 4,
+          "synthetic_rows": 5
+        },
+        "eol": {
+          "csv": "klosa_eol.csv",
+          "stata": "klosa_eol.dta",
+          "column_count": 3,
+          "synthetic_rows": 2
+        }
+      }
+    }
+  }
+}

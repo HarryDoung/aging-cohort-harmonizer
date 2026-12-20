@@ -1,0 +1,29 @@
+阶段 1 版本锁定记录
+
+记录日期：2026-12-13
+B 冻结结果：analysis/cmm_sequence/output_final/，FREEZE_INFO 标记为 Primary analysis freeze v1.0。round8_build.log 记录 build 脚本入口为 scripts/build_cmm_sequence_analysis.py；run_freeze_pipeline.py 声明的七步链包含建表、模型、比较和敏感性脚本。output_final/FREEZE_MANIFEST.sha256 记录冻结输出哈希，冻结信息记录源 manifest SHA-256 与来源代码仓库提交。
+
+以下为冻结构建相关代码当前工作树 SHA-256。它们用于识别阶段 1 盘点时的脚本版本，不代表脚本内容与冻结时完全相同。冻结代码版本应以 FREEZE_INFO 中的源 manifest 和仓库提交为准。
+717cbe5a9d81859f8ed842c7ef84fae786ec2e7370e5a4da2c57dbe464bd18ef  analysis/cmm_sequence/scripts/build_cmm_sequence_analysis.py
+d3950aa30bc4bad5adb5bdc4bf6b23af36998c8992b2d3837141e61dbc9e9533  analysis/cmm_sequence/scripts/fit_models_meta.py
+96a81201238489669996488b767e7c11230f841f99e6ea9ad7d51bff2dec6bfa  analysis/cmm_sequence/scripts/fit_one_stage.py
+67a39cb63f0933818b67e2fbacc439d9a2267dd23dbe004ef0b27201f79b3552  analysis/cmm_sequence/scripts/finalize_round4_tables.py
+02edf63d749627d0845290daf6340cf53202529b69802773b9cf33bd6a99ad6f  analysis/cmm_sequence/scripts/compare_rounds.py
+36165ff740d1afef9c16b9aad31ee98f326c0c2e4131ad2e1d374754fe2f52e4  analysis/cmm_sequence/scripts/round5_sensitivities.py
+3c2d5148df978d4228d6d8c11ee64ba7324bf05db3417d29d76ad40a6e2305b7  analysis/cmm_sequence/scripts/run_freeze_pipeline.py
+164336add0916e34b5258e481f0095c032b2b02836da4f6dfbea8db447be8237  analysis/cmm_sequence/scripts/common.py
+4e086ca6a1cd7dec9f850e8a7203e8b2c66f2e28248fd5b77178d530719fd921  analysis/cmm_sequence/validation/validate_round7.py
+
+复现核查（2026-12-13）
+用 HEAD 的代码（脚本内容与 d3b27e1 相同），基于 v1.0 的 derived/（mtime 2026-12-10 02:15:20 UTC，之后没有重建），在独立临时目录中重跑 one_stage_models 和 round5_sensitivities，并与 output_final/models 的 14 个文件比对。11 个文件字节完全相同，包括 primary_results_round5.csv 和 one_stage 的全部输出。design_interaction_by_cohort.csv、design_interaction_meta.csv、incident_vs_all_history_design_interaction.csv 这 3 个只有浮点数末位不同：相对误差最大 7.7e-13，绝对误差最大 3.5e-14，列名、行数和换行符一致。结论：v1.0 结果可以用已提交的代码复现；manifest 中记录的 ac9a66…/3212d8… 是冻结时工作区未提交的版本，对结果没有影响。核查期间仓库没有被写入（git status --porcelain 无输出）。
+
+仓库结构与冻结版本（2026-12-13 补记，第一轮审核第 18 条）
+- analysis/cmm_sequence 是独立的 git 仓库，外层仓库 E:/zhicheng 忽略了它。本文件里的提交号都指内层仓库。
+- 盘点时内层仓库的 HEAD：66715b4。
+- v1.0 冻结提交：777e865。它的 FREEZE_INFO 记录的源 manifest SHA-256 前缀是 1765a3…。output_final/models 在整个 git 历史里只在 777e865 这次提交中有变动。
+- 当前源 manifest SHA-256 前缀：5b55c0…。
+- v1.0 之后的代码内容变化（git diff --stat --ignore-cr-at-eol 777e865 HEAD -- scripts validation）：run_freeze_pipeline.py（3 行）、validate_round7.py（20 行）、validation_round7_final.log（6 行），以及新增的 survey_weight_sensitivity.py（342 行）、scan_public_small_cells.py（163 行）、validate_survey_weight_sensitivity.py（46 行）。建表和模型脚本没有改动。
+- 当前文件与 v1.0 源 manifest 逐个比对（比对时忽略换行符差异）：
+  - 内容相同：build_supplementary_tables.py、common.py、compare_rounds.py、multiple_imputation_supplement.py、run_supplementary_pipeline.py、subgroup_sensitivity_supplement.py、audit_release_contents.py、validate_supplementary.py、verify_freeze_manifest.py
+  - 只差换行符：build_cmm_sequence_analysis.py、finalize_round4_tables.py、fit_models_meta.py
+  - 内容不同：fit_one_stage.py、round5_sensitivities.py。manifest 记录的是冻结时工作区里未提交的版本（ac9a66…/3212d8…），用已提交代码重跑的结果一致，见上方复现核查。run_freeze_pipeline.py、validate_round7.py 是 v1.0 之后的提交改的。

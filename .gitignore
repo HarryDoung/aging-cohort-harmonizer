@@ -1,0 +1,65 @@
+# Authorized cohort data and derived files
+*.dta
+*.sav
+*.sas7bdat
+*.sas
+*.xpt
+*.rds
+*.RData
+*.rda
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.zip
+*.rar
+*.7z
+
+# User-local configuration and scan outputs
+local_config.yaml
+local_config.yml
+metadata_scan/
+out/
+raw/
+data/
+**/raw/
+**/data/
+validation/output/
+validation/*_comparison_report*.md
+validation/*_comparison_report*details.csv
+out_*_verify/
+
+# Private account-holder validation wrappers and runbooks
+validation/ISOLATED_STAGE4_RUNBOOK.md
+validation/prepare_mhas_directionB_copy.ps1
+validation/run_b_group_and_meta_isolated.ps1
+validation/run_b_label_review_isolated.ps1
+validation/run_mhas_direction_b_checkpointed.ps1
+validation/run_share_reference_local.ps1
+
+# Keep only explicitly public metadata CSVs and hand-built synthetic fixtures
+*.csv
+!dev_docs/**/*.csv
+!tests/fixtures/synthetic/**/*.csv
+!tests/fixtures/synthetic/**/*.dta
+
+# Python build, test, and tool artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tmp_test/
+.tmp_build/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.Rhistory
+.Rproj.user/
+
+# Private MHAS wrappers
+validation/prepare_isolated_copy.ps1
+validation/run_mhas_direction_b_isolated.ps1

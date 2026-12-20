@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aging-cohort-harmonizer/local-config.schema.json",
+  "title": "Aging Cohort Harmonizer local configuration",
+  "type": "object",
+  "required": ["schema_version", "cohorts", "profiles"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "mapping_file": {"type": "string"},
+    "output": {
+      "type": "object",
+      "properties": {
+        "directory": {"type": "string"},
+        "formats": {"type": "array", "items": {"enum": ["parquet", "csv", "dta"]}}
+      },
+      "additionalProperties": false
+    },
+    "cohorts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["files", "waves"],
+        "properties": {
+          "files": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "required": ["path", "format", "version"],
+              "properties": {
+                "path": {"type": "string"},
+                "format": {"enum": ["stata", "stata_zip"]},
+                "version": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            }
+          },
+          "waves": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true}
+        },
+        "additionalProperties": true
+      }
+    },
+    "profiles": {"type": "array", "items": {"enum": ["standard", "B_v1", "A1_v1"]}, "minItems": 1}
+  },
+  "additionalProperties": false
+}
