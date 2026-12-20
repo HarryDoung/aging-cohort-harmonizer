@@ -20,8 +20,8 @@ authors:
     affiliation: "The First Clinical Medical College, Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350122, China"
 notes:
   - "Hai Dong and Wusong Huang contributed equally and share first authorship. Shuhong Yao is the corresponding author."
-version: 0.1.0
-date-released: 2026-12-15
+version: 0.1.1
+date-released: 2026-12-20
 license: GPL-3.0-or-later
 repository-code: "https://github.com/HarryDoung/aging-cohort-harmonizer"
 keywords:

@@ -177,7 +177,7 @@ aging-cohort-harmonizer provides a local, configuration-driven workflow for tran
 
 - Project name: aging-cohort-harmonizer
 - Project home page: https://github.com/HarryDoung/aging-cohort-harmonizer
-- Archived version: GitHub Release v0.1.0, https://github.com/HarryDoung/aging-cohort-harmonizer/releases/tag/v0.1.0
+- Archived version: GitHub Release v0.1.1, https://github.com/HarryDoung/aging-cohort-harmonizer/releases/tag/v0.1.1
 - Operating systems: Windows and Ubuntu are targeted by CI
 - Programming language: Python 3.10 or later
 - Other requirements: pandas, NumPy, pyreadstat, PyYAML, and jsonschema. Parquet output requires the optional pyarrow dependency.
