@@ -6,7 +6,7 @@ The current BMC Medical Research Methodology Software article guidance sets a 35
 
 The journal requires an Authors' contributions section with each author's contribution identified using initials. The page does not require the CRediT taxonomy by name. Using CRediT terms is a clear way to satisfy the individual-contribution requirement, provided every author confirms the wording.
 
-The working draft now has 333 abstract words, approximately 3,330 words in the Markdown source including front matter, declarations and references (counted 2026-12-20), three publication figures and two tables. The abstract occupies 95.1% of the 350-word ceiling. The main text is not being padded to an invented upper limit because the official Software article guidance does not provide one.
+The working draft now has 339 abstract words, approximately 4,909 words in the Markdown source including front matter, declarations and references (counted 2026-12-20, after expanding the Implementation and Discussion sections with additional architectural and trade-off detail), three publication figures and three tables. The main manuscript DOCX/PDF export runs 19 pages at double line spacing. The abstract occupies 96.9% of the 350-word ceiling. The main text is not being padded to an invented upper limit because the official Software article guidance does not provide one; the added content describes real implementation details (the configuration-schema validation, error taxonomy, validation-tooling suite, and MHAS isolation tooling) and real trade-off discussion, not filler.
 
 Reviewed on 2026-12-20 against the current author pages for BMC Medical Research Methodology, JMIR Medical Informatics, and JOSS.
 
