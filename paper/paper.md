@@ -216,4 +216,6 @@ A1, KLoSA analysis profile; ADL, activities of daily living; CVD, cardiovascular
 
 ### Data products and software
 
-References for Rmonize, Opal, DataSHIELD, official cohort products, and dependencies will be finalized with access dates and release-specific citations before submission.
+- Maelstrom Research. Rmonize: Tools for Data Harmonization. CRAN. 2025. https://cran.r-project.org/package=Rmonize. Accessed 20 December 2026.
+- OBiBa. Opal: data management and harmonization platform. https://www.obiba.org/pages/products/opal/. Accessed 20 December 2026.
+- DataSHIELD Research Project. DataSHIELD: privacy-preserving federated analysis. https://datashield.org/about/. Accessed 20 December 2026.
